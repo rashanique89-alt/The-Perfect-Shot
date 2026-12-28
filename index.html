@@ -11,8 +11,16 @@
 
     <h2>Basketball Shooting Challenge</h2>
 
-    <button onclick="shoot()">Shoot Basketball</button>
-   <button onclick="resetGame()">Reset Game</button>
+    <p>Shooting Angle</p>
+    <input type="range" id="angle" min="20" max="80" value="45">
+
+    <p>Shooting Power</p>
+    <input type="range" id="power" min="0" max="100" value="75">
+
+    <p>
+        <button onclick="shoot()">Shoot Basketball</button>
+        <button onclick="resetGame()">Reset Game</button>
+    </p>
 
     <script src="script.js"></script>
 </body>
