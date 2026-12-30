@@ -1,9 +1,23 @@
 let shots = 0;
 let baskets = 0;
+let shooting = false;
 
-function shoot() {
+async function shoot() {
+    if (shooting) return;
+    shooting = true;
+
     let angle = Number(document.getElementById("angle").value);
     let power = Number(document.getElementById("power").value);
+
+    let ball = document.getElementById("ball");
+
+    await ball.animate([
+        { bottom: "8%" },
+        { bottom: "65%" },
+        { bottom: "50%" }
+    ], {
+        duration: 1000
+    }).finished;
 
     shots = shots + 1;
 
@@ -15,6 +29,8 @@ function shoot() {
         updateScoreboard();
         alert("Missed shot! Try again!");
     }
+
+    shooting = false;
 }
 
 function updateScoreboard() {
@@ -26,6 +42,7 @@ function updateScoreboard() {
 }
 
 function resetGame() {
+    if (shooting) return;
     shots = 0;
     baskets = 0;
     updateScoreboard();
