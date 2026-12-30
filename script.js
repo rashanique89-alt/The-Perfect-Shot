@@ -6,9 +6,11 @@ function shoot() {
 
     shots = shots + 1;
 
-    alert("Shots taken: " + shots +
-          "\nShooting angle: " + angle + " degrees" +
-          "\nShooting power: " + power + "%");
+    if (angle >= 40 && angle <= 60 && power >= 65 && power <= 85) {
+        alert("Basket! Great shot!");
+    } else {
+        alert("Missed shot! Try again!");
+    }
 }
 
 function resetGame() {
